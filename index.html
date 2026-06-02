@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Life Drawer - An AI-powered Personal Life Operating System, Memory Vault, and Planner.">
+    <title>Life Drawer // Personal OS & AI Vault</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <!-- CSS Style -->
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <!-- Ambient Background Glows -->
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+    <div class="ambient-glow glow-3"></div>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation (Desktop) / Bottom Bar Navigation (Mobile) -->
+        <nav class="nav-bar" id="app-nav">
+            <div class="nav-logo">
+                <div class="logo-icon"></div>
+                <span class="logo-text">LIFE DRAWER</span>
+            </div>
+            <div class="nav-links">
+                <button class="nav-item active" data-view="home" id="nav-home" title="Home Dashboard">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                    <span class="nav-label">Home</span>
+                </button>
+                <button class="nav-item" data-view="vault" id="nav-vault" title="Life Vault">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/><polygon points="12 11 12 17 17 14"/></svg>
+                    <span class="nav-label">Vault</span>
+                </button>
+                <button class="nav-item" data-view="planner" id="nav-planner" title="Task Planner">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/><path d="m9 16 2 2 4-4"/></svg>
+                    <span class="nav-label">Planner</span>
+                </button>
+                <button class="nav-item" data-view="ai" id="nav-ai" title="AI Memory Assistant">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 0 1 7.54 16.59c-.44.5-.42 1.25.07 1.72l1.1 1.05a.5.5 0 0 1-.35.85H3.64a.5.5 0 0 1-.35-.85l1.1-1.05c.49-.47.51-1.22.07-1.72A10 10 0 0 1 12 2z"/><path d="M8 10h8"/><path d="M8 14h6"/><circle cx="12" cy="12" r="10" stroke-dasharray="4 4" class="ai-orbit"/></svg>
+                    <span class="nav-label">AI Agent</span>
+                </button>
+                <button class="nav-item" data-view="journal" id="nav-journal" title="Emotional Journal">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                    <span class="nav-label">Journal</span>
+                </button>
+            </div>
+            <div class="nav-footer">
+                <div class="user-profile">
+                    <div class="user-avatar">R</div>
+                    <div class="user-info">
+                        <div class="user-name">Ram</div>
+                        <div class="user-role">Life Administrator</div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content View Area -->
+        <main class="main-content">
+            <!-- 1. HOME VIEW (DASHBOARD) -->
+            <section id="view-home" class="view active">
+                <header class="dashboard-header">
+                    <div class="greeting-area">
+                        <h1 id="greeting-text">Good Evening, Ram</h1>
+                        <p class="subtitle" id="dashboard-date">Saturday, May 30, 2026</p>
+                    </div>
+                    <div class="quick-stats">
+                        <div class="stat-card glass">
+                            <span class="stat-title">Current Mood</span>
+                            <span class="stat-val" id="stat-mood">Calm 😌</span>
+                        </div>
+                        <div class="stat-card glass">
+                            <span class="stat-title">Pending Tasks</span>
+                            <span class="stat-val" id="stat-tasks">3 Left</span>
+                        </div>
+                    </div>
+                </header>
+
+                <div class="dashboard-grid">
+                    <!-- Column 1: AI Summary & Quick Capture -->
+                    <div class="dash-col main-col">
+                        <!-- AI Assistant Dashboard Box -->
+                        <div class="dashboard-card ai-summary-card glass glow-cyan">
+                            <div class="card-header">
+                                <div class="icon-wrap cyan">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" x2="12" y1="22.08" y2="12"/></svg>
+                                </div>
+                                <h3>AI Memory Synthesis</h3>
+                            </div>
+                            <div class="card-body">
+                                <p id="ai-daily-summary">Generating your daily life synthesis... Based on your plans, you're preparing for your upcoming interviews and studying research nodes. Let's make today highly productive!</p>
+                            </div>
+                        </div>
+
+                        <!-- Quick Capture Bar -->
+                        <div class="dashboard-card quick-capture-card glass">
+                            <h3>Quick Capture Drawer</h3>
+                            <div class="capture-box">
+                                <div class="capture-types">
+                                    <button class="capture-type-btn active" data-type="note">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg> Note
+                                    </button>
+                                    <button class="capture-type-btn" data-type="journal">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> Journal
+                                    </button>
+                                    <button class="capture-type-btn" data-type="goal">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> Goal
+                                    </button>
+                                    <button class="capture-type-btn" data-type="media">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg> Upload Media
+                                    </button>
+                                </div>
+                                <div class="capture-input-area">
+                                    <!-- Dynamic Inputs -->
+                                    <div class="input-switch-wrapper">
+                                        <div id="capture-text-wrap" class="switch-input active">
+                                            <textarea id="capture-textarea" placeholder="Capture a quick thought, idea or link..."></textarea>
+                                        </div>
+                                        <div id="capture-media-wrap" class="switch-input">
+                                            <div class="drag-drop-zone" id="capture-drop-zone">
+                                                <svg class="cloud-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M12 12v9"/><path d="m15 15-3-3-3 3"/></svg>
+                                                <p>Drag files here or <span>browse</span></p>
+                                                <input type="file" id="capture-file-input" style="display: none;" accept="image/*,video/*,audio/*,application/pdf">
+                                                <div id="capture-file-preview" class="file-preview-indicator"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="capture-actions">
+                                        <div class="left-actions">
+                                            <button class="action-btn" id="capture-voice-btn" title="Record Voice Memo">
+                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+                                            </button>
+                                        </div>
+                                        <button class="send-btn" id="capture-submit-btn">
+                                            <span>Save Entry</span>
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" x2="11" y1="2" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                                        </button>
+                                    </div>
+                                    <div id="capture-voice-recorder" class="voice-recorder-panel">
+                                        <div class="waveform-container">
+                                            <div class="wave-bar"></div>
+                                            <div class="wave-bar"></div>
+                                            <div class="wave-bar"></div>
+                                            <div class="wave-bar"></div>
+                                            <div class="wave-bar"></div>
+                                            <div class="wave-bar"></div>
+                                            <div class="wave-bar"></div>
+                                            <div class="wave-bar"></div>
+                                            <div class="wave-bar"></div>
+                                            <div class="wave-bar"></div>
+                                        </div>
+                                        <span id="recording-timer">00:00</span>
+                                        <button class="stop-rec-btn" id="stop-recording-btn">Stop & Save</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Today's Schedule Timeline -->
+                        <div class="dashboard-card timeline-card glass">
+                            <div class="card-header">
+                                <div class="icon-wrap blue">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                </div>
+                                <h3>Today Timeline</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="timeline-list" id="dashboard-timeline">
+                                    <!-- Populated dynamically via JS -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Column 2: Life Vault Grid, AI Assistant Prompt & Vision Board -->
+                    <div class="dash-col sidebar-col">
+                        <!-- AI Assistant Quick Actions -->
+                        <div class="dashboard-card ai-actions-card glass glow-purple">
+                            <h3>AI Task Orchestrator</h3>
+                            <p class="small-text">Quick actions to help organize your life:</p>
+                            <div class="ai-buttons">
+                                <button class="ai-action-btn" data-action="plan-week">Plan My Week</button>
+                                <button class="ai-action-btn" data-action="interview">Build Interview Roadmap</button>
+                                <button class="ai-action-btn" data-action="summarize">Summarize Recent Notes</button>
+                                <button class="ai-action-btn" data-action="routine">Create Study Routine</button>
+                            </div>
+                        </div>
+
+                        <!-- Long-Term Vision Board -->
+                        <div class="dashboard-card vision-card glass">
+                            <div class="card-header">
+                                <div class="icon-wrap pink">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                                </div>
+                                <h3>Long-Term Vision Board</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="vision-list" id="vision-board-list">
+                                    <!-- Dynamic vision board cards with sliders -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Life Vault Overview -->
+                        <div class="dashboard-card vault-overview-card glass">
+                            <h3>Life Vault Storage</h3>
+                            <div class="vault-stats-grid">
+                                <div class="vault-stat-box" data-filter="image">
+                                    <span class="box-icon">🖼️</span>
+                                    <span class="box-count" id="vault-count-photos">0</span>
+                                    <span class="box-label">Photos</span>
+                                </div>
+                                <div class="vault-stat-box" data-filter="video">
+                                    <span class="box-icon">🎥</span>
+                                    <span class="box-count" id="vault-count-videos">0</span>
+                                    <span class="box-label">Videos</span>
+                                </div>
+                                <div class="vault-stat-box" data-filter="audio">
+                                    <span class="box-icon">🎙️</span>
+                                    <span class="box-count" id="vault-count-audio">0</span>
+                                    <span class="box-label">Voice</span>
+                                </div>
+                                <div class="vault-stat-box" data-filter="document">
+                                    <span class="box-icon">📄</span>
+                                    <span class="box-count" id="vault-count-docs">0</span>
+                                    <span class="box-label">Docs</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. VAULT VIEW -->
+            <section id="view-vault" class="view">
+                <header class="section-header">
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+                        <div>
+                            <h2>Life Vault</h2>
+                            <p class="subtitle">Secure offline database for memories, media, and documents.</p>
+                        </div>
+                        <div class="view-toggles glass" style="padding: 4px; display: flex; gap: 4px; border-radius: 10px;">
+                            <button class="toggle-btn active" id="btn-vault-grid">Grid View</button>
+                            <button class="toggle-btn" id="btn-vault-graph">Connections Map</button>
+                        </div>
+                    </div>
+                </header>
+
+                <div class="vault-container">
+                    <!-- Grid View Wrapper -->
+                    <div id="vault-grid-view">
+                        <div class="vault-toolbar">
+                            <div class="search-bar-wrap">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="search-icon"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/></svg>
+                                <input type="text" id="vault-search-input" placeholder="Search saved media/files...">
+                            </div>
+                            <div class="filter-tabs" id="vault-filter-tabs">
+                                <button class="filter-tab active" data-filter="all">All</button>
+                                <button class="filter-tab" data-filter="image">Photos</button>
+                                <button class="filter-tab" data-filter="video">Videos</button>
+                                <button class="filter-tab" data-filter="audio">Voice Memos</button>
+                                <button class="filter-tab" data-filter="document">Documents</button>
+                            </div>
+                        </div>
+
+                        <!-- Upload Form in Vault -->
+                        <div class="vault-upload-box glass">
+                            <div class="drop-zone" id="vault-drop-zone">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="36" height="36"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+                                <p>Drag and drop physical documents, images, or media to encrypt and save offline</p>
+                                <button class="upload-btn-trigger">Browse Files</button>
+                                <input type="file" id="vault-file-input" style="display: none;" multiple>
+                            </div>
+                        </div>
+
+                        <!-- Files Grid -->
+                        <div class="vault-grid" id="vault-grid-list">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Connections Graph Canvas Wrapper -->
+                    <div id="vault-graph-view" class="glass" style="display:none; position: relative; width: 100%; height: 550px; overflow: hidden; margin-top: 1rem;">
+                        <canvas id="connections-canvas" style="display: block; width: 100%; height: 100%; cursor: grab;"></canvas>
+                        <div class="graph-instructions" style="position: absolute; bottom: 16px; left: 16px; font-size: 0.75rem; color: var(--text-muted); pointer-events: none; line-height: 1.5;">
+                            • Drag nodes to reposition them<br>
+                            • Double-click nodes to view details/lightbox<br>
+                            • Links represent identical tags or key terms
+                        </div>
+                        <div id="graph-tooltip" style="position: absolute; display: none; background: rgba(10, 10, 12, 0.95); border: 1px solid var(--accent-cyan); padding: 8px 12px; border-radius: 8px; font-size: 0.8rem; pointer-events: none; z-index: 10; box-shadow: 0 4px 12px rgba(0,0,0,0.5);"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. PLANNER VIEW -->
+            <section id="view-planner" class="view">
+                <header class="section-header">
+                    <h2>Timeline Planner</h2>
+                    <p class="subtitle">Design future roadmaps, daily schedules, and project deadlines.</p>
+                </header>
+
+                <div class="planner-grid">
+                    <!-- Left: Month Calendar -->
+                    <div class="planner-left glass">
+                        <div class="calendar-header">
+                            <button id="calendar-prev" class="cal-nav-btn">&lt;</button>
+                            <h3 id="calendar-title">May 2026</h3>
+                            <button id="calendar-next" class="cal-nav-btn">&gt;</button>
+                        </div>
+                        <div class="calendar-weekdays">
+                            <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+                        </div>
+                        <div class="calendar-days" id="calendar-days-grid">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Right: Add Task Form & Schedule -->
+                    <div class="planner-right">
+                        <div class="glass form-card">
+                            <h3>Schedule Event</h3>
+                            <form id="planner-form">
+                                <div class="form-group">
+                                    <label for="event-title">Title</label>
+                                    <input type="text" id="event-title" required placeholder="e.g. Interview preparation session">
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="event-date">Date</label>
+                                        <input type="date" id="event-date" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="event-time">Time</label>
+                                        <input type="time" id="event-time">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="event-tag">Category</label>
+                                    <select id="event-tag">
+                                        <option value="career">💼 Career Planning</option>
+                                        <option value="youtube">📺 YouTube Creator</option>
+                                        <option value="fitness">🏃 Fitness & Health</option>
+                                        <option value="personal">🔒 Personal Life</option>
+                                    </select>
+                                </div>
+                                <button type="submit" class="submit-btn glow-blue">Add to Timeline</button>
+                            </form>
+                        </div>
+
+                        <!-- Scheduled List -->
+                        <div class="glass list-card">
+                            <h3>Upcoming Milestones</h3>
+                            <div class="timeline-list" id="planner-upcoming-list">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. AI ASSISTANT VIEW -->
+            <section id="view-ai" class="view">
+                <header class="section-header">
+                    <h2>AI Life Mentor</h2>
+                    <p class="subtitle">Query your memory vault semantically or brainstorm plans with AI guidance.</p>
+                </header>
+
+                <div class="ai-container">
+                    <!-- Left: Semantic Memory Retrieval Search -->
+                    <div class="ai-memory-panel glass">
+                        <h3>AI Memory Retrieval</h3>
+                        <p class="card-desc">Type queries like <em>"Python interview"</em> or <em>"mythology video ideas"</em>. The system parses all notes, vault file titles, schedule items, and journals.</p>
+                        <div class="search-box-wrap">
+                            <input type="text" id="ai-search-input" placeholder="Query anything in your memory vault...">
+                            <button id="ai-search-btn" class="glow-cyan">Retrieve</button>
+                        </div>
+
+                        <div class="search-results-panel">
+                            <h4>Retrieval Results</h4>
+                            <div id="ai-search-results" class="results-container">
+                                <div class="empty-state">
+                                    <span class="icon">🔍</span>
+                                    <p>Your retrieved memory matches will show up here.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: AI Chat Console -->
+                    <div class="ai-chat-panel glass">
+                        <div class="chat-header">
+                            <div class="avatar-glow"></div>
+                            <div>
+                                <h3>AI Assistant Chat</h3>
+                                <span class="status-indicator">Connected Offline</span>
+                            </div>
+                        </div>
+                        <div class="chat-messages" id="ai-chat-messages">
+                            <div class="chat-message bot">
+                                <p>Hello Ram! I am your Life Drawer mentor. I have indexed your vaults, journals, and timeline events. What would you like help organizing today?</p>
+                            </div>
+                        </div>
+                        <div class="chat-input-area">
+                            <input type="text" id="ai-chat-input" placeholder="Ask AI Mentor anything...">
+                            <button id="ai-chat-send" class="glow-purple">Send</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. JOURNAL VIEW -->
+            <section id="view-journal" class="view">
+                <header class="section-header">
+                    <h2>Emotional Journal</h2>
+                    <p class="subtitle">Express thoughts, trace moods, and analyze psychological patterns over time.</p>
+                </header>
+
+                <div class="journal-layout">
+                    <!-- Left: Entry Editor -->
+                    <div class="journal-editor glass">
+                        <h3>Write Entry</h3>
+                        <div class="mood-selector-label">How are you feeling right now?</div>
+                        <div class="mood-tags-container" id="journal-mood-tags">
+                            <button class="mood-tag-btn" data-mood="excited">Excited 🤩</button>
+                            <button class="mood-tag-btn" data-mood="focused">Focused 🧠</button>
+                            <button class="mood-tag-btn active" data-mood="calm">Calm 😌</button>
+                            <button class="mood-tag-btn" data-mood="anxious">Anxious 😰</button>
+                            <button class="mood-tag-btn" data-mood="tired">Tired 🥱</button>
+                        </div>
+
+                        <div class="editor-fields">
+                            <input type="text" id="journal-title" placeholder="Give this entry a title..." required>
+                            <textarea id="journal-content" placeholder="Start typing your stream of consciousness..."></textarea>
+                        </div>
+
+                        <div class="editor-actions">
+                            <div class="live-sentiment" id="live-sentiment-indicator">
+                                <span class="sentiment-dot"></span>
+                                <span class="sentiment-text">Analysis: Neutral Tone</span>
+                            </div>
+                            <button class="submit-btn glow-purple" id="journal-save-btn">Save Journal</button>
+                        </div>
+                    </div>
+
+                    <!-- Right: Journal Entries & Mood Insights -->
+                    <div class="journal-history">
+                        <div class="glass mood-insights-card">
+                            <h3>Mood Dynamics</h3>
+                            <div class="mood-chart-placeholder">
+                                <div class="mood-bar-container">
+                                    <div class="mood-bar-label">Excited</div>
+                                    <div class="mood-bar-fill-wrap"><div class="mood-bar-fill" id="bar-excited" style="width: 20%"></div></div>
+                                </div>
+                                <div class="mood-bar-container">
+                                    <div class="mood-bar-label">Focused</div>
+                                    <div class="mood-bar-fill-wrap"><div class="mood-bar-fill" id="bar-focused" style="width: 30%"></div></div>
+                                </div>
+                                <div class="mood-bar-container">
+                                    <div class="mood-bar-label">Calm</div>
+                                    <div class="mood-bar-fill-wrap"><div class="mood-bar-fill" id="bar-calm" style="width: 40%"></div></div>
+                                </div>
+                                <div class="mood-bar-container">
+                                    <div class="mood-bar-label">Anxious</div>
+                                    <div class="mood-bar-fill-wrap"><div class="mood-bar-fill" id="bar-anxious" style="width: 5%"></div></div>
+                                </div>
+                                <div class="mood-bar-container">
+                                    <div class="mood-bar-label">Tired</div>
+                                    <div class="mood-bar-fill-wrap"><div class="mood-bar-fill" id="bar-tired" style="width: 5%"></div></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass entries-list-card">
+                            <h3>Diary Entries</h3>
+                            <div class="entries-list" id="journal-entries-list">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Media Lightbox / Modal for Vault -->
+    <div id="media-modal" class="modal-overlay">
+        <div class="modal-content glass">
+            <button class="modal-close" id="modal-close-btn">&times;</button>
+            <h3 id="modal-title">File Preview</h3>
+            <div class="modal-media-wrapper" id="modal-media-body">
+                <!-- Injected media elements -->
+            </div>
+            <div class="modal-info" id="modal-info-footer">
+                <!-- Info labels -->
+            </div>
+        </div>
+    </div>
+
+    <!-- DB Scripts, Search indexing scripts & Core Logic -->
+    <script src="db.js" type="module"></script>
+    <script src="ai.js" type="module"></script>
+    <script src="app.js" type="module"></script>
+</body>
+</html>
